@@ -17,6 +17,11 @@ There are various way to tackle this problem but my favorite so far is definitel
 
 An event is composed of two parts:
 - The subscriber: It listens to the given event and receive a notification when the event is triggered.
-- The emitter: Triggers the event
+- The emitter: Triggers the event. All the subscriber will receive the notification and handle the event as they wish.
 
-To better understand events, let's make an analogy. As a user on social networks, you often 
+To better understand events, let's make an analogy. As a user on social networks, you follow your favorite artist. When they publish a new art or song, you receive the notification because you are subscribed. If one day you decide to unsubscribe, you won't receive anything the notification if a new song is published. But other followers will! And both the artist and you will be able to keep living your life. And the best part: you can follow them again whenever you want!
+
+<div align="center">
+<a href=<img src="https://github.com/Taliayaya/Project-86/assets/84530101/0924b7e0-0401-465a-9b9e-c63622421681" />
+</div>
+
