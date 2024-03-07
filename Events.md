@@ -13,9 +13,11 @@ This project have hundreds of file, if we are not careful, it could end up as a 
 
 ## The solution
 
+### What is it?
+
 There are various way to tackle this problem but my favorite so far is definitely events.
 
-An event is composed of two parts:
+The events paradigm is composed of two parts:
 - The subscriber: It listens to the given event and receive a notification when the event is triggered.
 - The emitter: Triggers the event. All the subscriber will receive the notification and handle the event as they wish.
 
@@ -24,4 +26,33 @@ To better understand events, let's make an analogy. As a user on social networks
 <div align="center">
 <a href=<img src="https://github.com/Taliayaya/Project-86/assets/84530101/0924b7e0-0401-465a-9b9e-c63622421681" />
 </div>
+
+### How we use it? (In development)
+
+Unity has its own delegate for events, called [`UnityEvent`](https://docs.unity3d.com/Manual/UnityEvents.html) which has a nice editor, useful for scripts. So we are using it!
+
+As mentioned before, to avoid dependencies, all the scripts will create a single dependency with a class called `EventManager` (in [EventManager.cs](https://github.com/Taliayaya/Project-86/blob/main/Assets/Scripts/EventManager.cs)). This class has multiple available static methods (which in fact call a Singleton).
+
+```cs
+public static void AddListener(string eventName, UnityAction listener) // subscribe to the non-typed event
+public static void AddListener(string eventName, UnityAction<object> listener) // subscribe to the typed event
+```
+and its counter part
+```cs
+// Do nothing if there is no eventName/listener
+public static void RemoveListener(string eventName, UnityAction listener)
+public static void RemoveListener(string eventName, UnityAction<object> listener)
+```
+
+These methods are used to subscribe to the given `eventName`. An eventName can have as many listeners as needed. There is an overload to pass additional parameters. You may have noticed the second parameter is of type [`UnityAction`](https://docs.unity3d.com/ScriptReference/Events.UnityAction.html) it is of type `object`. This is a delegate for functions of type `void ()` and `void (object)`. The `object` type is a lazy type. Basically, any class can be passed as a parameter of it. To then get the passed object as a parameter, simply cast it as `(MyClass)obj`. This may be dangerous as someone may not pass the expected type so we will see below how to properly do it.
+
+When you want to trigger your events, use the following methods:
+
+```cs
+public static void TriggerEvent(string eventName) // Triggers all the non-typed events of name "eventName"
+public static void TriggerEvent(string eventName, object data) // Triggers all the typed events of name "eventName"
+```
+
+> ⚠️ Depending on the overload you chose, the other type won't be triggered. The typed and non-typed events are distinct.
+
 
