@@ -55,4 +55,109 @@ public static void TriggerEvent(string eventName, object data) // Triggers all t
 
 > ⚠️ Depending on the overload you chose, the other type won't be triggered. The typed and non-typed events are distinct.
 
+### Examples
 
+Here is a simple case to illustrate the usage.
+
+#### Non-typed Events
+
+**MyListener.cs**
+```cs
+public class MyListener : MonoBehaviour
+{
+    // we subscribe when the gameobject becomes "Active"
+    private void OnEnable()
+    {
+         //                             notice here that we don't put parenthesis: we don't want to call the method, just reference it
+         EventManager.AddListener("myEvent", OnEventTriggered)
+    }
+    // we unsubscribe when it becomes "Inactive
+    // because otherwise, it will keep listening and do some actions we may not want to do in this state (such as shooting?)
+    private void OnDisable()
+    {
+         EventManager.RemoveListener("myEvent", OnEventTriggered)
+    }
+
+    public void OnEventTriggered()
+    {
+        Debug.Log("The event was triggered!!!")
+    }
+}
+```
+**MyEmitter.cs**
+```cs
+public class MyEmitter : MonoBehaviour
+{
+    private void Start()
+    {
+        EventManager.TriggerEvent("myEvent")
+    }
+}  
+```
+
+**Output**
+```
+MyListener: The event was triggered!!!
+```
+
+#### Typed Events
+
+Let's keep the previous classes defined aboved and add a new one.
+
+**MyTypedListener.cs**
+```cs
+public class MyTypedListener : MonoBehaviour
+{
+    private void OnEnable()
+    {
+         // notice how here it the same as MyListener.cs even though it is a typed event
+         EventManager.AddListener("myTypedEvent", OnEventTriggered)
+    }
+    
+    private void OnDisable()
+    {
+         // notice how here it the same as MyListener.cs even though it is a typed event
+         EventManager.RemoveListener("myTypedEvent", OnEventTriggered)
+    }
+    
+    // the object parameter is what makes it a typed event
+    public void OnEventTriggered(object data)
+    {
+        // here we safely cast the object type to int or skip if its not an integer
+        if (data is int number)
+            Debug.Log("The event contains " + number + " !!!")
+        // same here but as a List
+        if (data is List list)
+            Debug.Log("The event contains a list of size " + list.Length + " !!!")
+        // we could add an "else" section and throw an Exception if it is not the expected type. 
+    }
+}
+```
+**MyEmitter.cs**
+```cs
+public class MyEmitter : MonoBehaviour
+{
+    private void Start()
+    {
+        EventManager.TriggerEvent("myEvent") // 1 listener
+        EventManager.TriggerEvent("myEvent", 86) // 0 listener for this typed event
+        EventManager.TriggerEvent("myTypedEvent") // 0 listener for this non-typed event
+        EventManager.TriggerEvent("myTypedEvent", 86) // 1 listener
+        EventManager.TriggerEvent("myTypedEvent", new List()) // 1 listener
+        EventManager.TriggerEvent("myTypedEvent", null) // 1 listener. This doesn't print anything as it is not of type int nor List but we do 
+enter in the method.
+        
+        EventManager.AddListener("myEvent", () => Debug.Log("Second Listener!) // Add a second listener with a lambda function
+        EventManager.TriggerEvent("myEvent") // 2 listener
+    }
+}  
+```
+
+**Output**
+```
+MyListener: The event was triggered!!!
+MyTypedListener: The event contains 86 !!!
+MyTypedListener: The event contains a list of size 0 !!!")
+MyListener: The event was triggered!!!
+MyEmitter: Second Listener!
+```
