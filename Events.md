@@ -24,7 +24,7 @@ The events paradigm is composed of two parts:
 To better understand events, let's make an analogy. As a user on social networks, you follow your favorite artist. When they publish a new art or song, you receive the notification because you are subscribed. If one day you decide to unsubscribe, you won't receive anything the notification if a new song is published. But other followers will! And both the artist and you will be able to keep living your life. And the best part: you can follow them again whenever you want!
 
 <div align="center">
-<a href=<img src="https://github.com/Taliayaya/Project-86/assets/84530101/0924b7e0-0401-465a-9b9e-c63622421681" />
+   <img src="https://github.com/Taliayaya/Project-86/assets/84530101/0924b7e0-0401-465a-9b9e-c63622421681" />
 </div>
 
 ### How we use it? (In development)
@@ -54,6 +54,24 @@ public static void TriggerEvent(string eventName, object data) // Triggers all t
 ```
 
 > ⚠️ Depending on the overload you chose, the other type won't be triggered. The typed and non-typed events are distinct.
+
+#### Lisibility
+
+You may have noticed that the event name is a string. However, since it is a string, you may do some typo or want to change the event name at some point without having to change it for all the scripts.
+
+That is why that we have a class called `Constants` in [Constants.cs](https://github.com/Taliayaya/Project-86/blob/main/Assets/Scripts/Constants.cs) that have all the name constants of the events. It contains the sub-classes `Events` and `TypedEvents` with many constant string. 
+
+Hence, instead of writting
+```cs
+TriggerEvent("OnPause")
+```
+you can do
+```
+TriggerEvent(Constants.Events.OnPause)
+```
+It is way more explicit, avoid typos and, on some IDE, you can CTRL+LCLICK on the constant name and have a pop-up with all the scripts that refenrece this constant. Useful to see which scripts listen/trigger the given event. If you see an event name hardcoded as a string, this is because it hasn't been migrated yet. So if you have time to change it, please do so.
+
+TLDR: Do use constants as done above.
 
 ### Examples
 
