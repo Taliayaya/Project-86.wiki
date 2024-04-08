@@ -179,3 +179,9 @@ MyTypedListener: The event contains a list of size 0 !!!")
 MyListener: The event was triggered!!!
 MyEmitter: Second Listener!
 ```
+
+
+---
+
+<div align="center">
+<s>Previous</s> &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;  <a href="https://github.com/Taliayaya/Project-86/wiki/Essential-Information" margin=10>Home</a>  &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;   <a href="">   Next   </a>
