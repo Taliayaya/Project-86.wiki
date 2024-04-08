@@ -184,4 +184,4 @@ MyEmitter: Second Listener!
 ---
 
 <div align="center">
-<s>Previous</s> &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;  <a href="https://github.com/Taliayaya/Project-86/wiki/Essential-Information" margin=10>Home</a>  &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;   <a href="">   Next   </a>
+<s>Previous</s> &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;  <a href="https://github.com/Taliayaya/Project-86/wiki/Essential-Information" margin=10>Home</a>  &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;   <a href="https://github.com/Taliayaya/Project-86/wiki/Input-Manager">   Next   </a>
