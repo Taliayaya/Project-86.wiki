@@ -68,3 +68,8 @@ Paid assets in use:
 - LegAnimator
 - Buto
   
+### Vivox
+
+Some files for Vivox may be missing. You would then need to install the samples with it as in the picture.
+
+<img width="1082" height="589" alt="image" src="https://github.com/user-attachments/assets/d72fde6e-f08a-4a33-89cc-5ef90c97bff4" />
